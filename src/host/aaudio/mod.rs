@@ -23,7 +23,7 @@ mod convert;
 mod java_interface;
 
 use self::android_media::{get_audio_record_min_buffer_size, get_audio_track_min_buffer_size};
-use self::ndk::audio::AudioStream;
+use self::ndk::audio::{AudioStream, AudioPerformanceMode};
 
 // Android Java API supports up to 8 channels
 // TODO: more channels available in native AAudio
@@ -259,6 +259,7 @@ where
         .error_callback(Box::new(move |stream, error| {
             (error_callback)(StreamError::from(error))
         }))
+        .performance_mode(AudioPerformanceMode::LowLatency)
         .open_stream()?;
     Ok(Stream::Input(stream))
 }
